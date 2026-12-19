@@ -1,0 +1,13 @@
+clip,true,pred,confidence,correct
+UsingTheDrill_g02_c05,UsingTheDrill,MoveForwardWhileDrilling,0.559,False
+Walking_g03_c01,Walking,WalkingWithDrill,0.995,False
+Walking_g03_c05,Walking,WalkingWithDrill,0.749,False
+WalkingWithDrill_g02_c02,WalkingWithDrill,Walking,1.0,False
+WalkingWithDrill_g02_c03,WalkingWithDrill,Walking,1.0,False
+WalkingWithDrill_g02_c04,WalkingWithDrill,Walking,1.0,False
+WalkingWithDrill_g02_c05,WalkingWithDrill,Walking,0.97,False
+WalkingWithDrill_g02_c06,WalkingWithDrill,Walking,0.996,False
+WalkingWithDrill_g02_c07,WalkingWithDrill,Walking,1.0,False
+WalkingWithDrill_g04_c02,WalkingWithDrill,Walking,0.995,False
+WalkingWithDrill_g04_c04,WalkingWithDrill,Walking,1.0,False
+WalkingWithDrill_g04_c06,WalkingWithDrill,Walking,1.0,False

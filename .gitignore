@@ -1,0 +1,30 @@
+# 원본 영상과 데모 영상은 올리지 않는다 (키포인트만 올림)
+data/raw_videos/
+data/output/
+data/my_videos/
+*.mp4
+*.avi
+
+# 키포인트에서 다시 만들 수 있는 것 (u2_create_dataset.py)
+data/dataset_hri30/
+data/dataset/
+
+# 체크포인트는 예측에 쓰는 두 모델(최종, 디폴트 코드)의 best 만 올린다
+checkpoints/*
+!checkpoints/kc0_compact_sum_lstm_std_s4[234]_best.pth
+!checkpoints/e0_given_mlp_s4[234]_best.pth
+
+# 교차검증의 묶음별 중간 결과 (요약은 results/cv/*.json 에 있음)
+results/cv/*/
+results/_*.log
+
+__pycache__/
+*.pyc
+.claude/
+data/hand_patches/
+# 손 조각 CNN (파트 15): 예측에 쓰는 5개와 그 값은 올린다. 비교용(all)은 올리지 않는다
+!checkpoints/hand_cnn_k[0-4].pth
+data/hand_prob_all/
+
+# 직접 찍은 영상의 캡처(사람이 나온다)는 공개 저장소에 올리지 않는다. 보고서에만 넣는다
+results/report/demo_*_my1.png

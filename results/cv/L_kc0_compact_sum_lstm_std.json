@@ -1,0 +1,325 @@
+{
+  "run": "L_kc0_compact_sum_lstm_std",
+  "data": "L_kc0_compact_sum",
+  "data_options": "--features compact --extra sum --sampling resample --relabel carry",
+  "train_options": "--model lstm --standardize 1",
+  "class_names": [
+    "WalkArmsDown",
+    "WalkArmRaised",
+    "PickUpDrill",
+    "UsingTheDrill",
+    "MoveForwardWhileDrilling"
+  ],
+  "cv_val_clip_acc": {
+    "mean": 0.9742857142857144,
+    "std": 0.026186146828319098,
+    "folds": [
+      1.0,
+      1.0,
+      0.9428571428571428,
+      0.9857142857142858,
+      0.9428571428571428
+    ]
+  },
+  "cv_train_acc": 0.975,
+  "cv_final_train_acc": 0.9992857142857143,
+  "cv_val_last_clip_acc": 0.9457142857142857,
+  "cv_val_loss": {
+    "min": 0.13985303016379474,
+    "last": 0.23685821406543256
+  },
+  "confusion_sum": [
+    [
+      114,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      4,
+      21,
+      0,
+      0,
+      1
+    ],
+    [
+      0,
+      0,
+      69,
+      0,
+      1
+    ],
+    [
+      0,
+      0,
+      1,
+      69,
+      0
+    ],
+    [
+      0,
+      1,
+      0,
+      1,
+      68
+    ]
+  ],
+  "folds": [
+    {
+      "val_groups": [
+        5,
+        6
+      ],
+      "val_clip_acc": 1.0,
+      "val_window_acc": 1.0,
+      "train_acc": 0.9964285714285714,
+      "best_epoch": 20,
+      "final_train_acc": 0.9964285714285714,
+      "val_last_clip_acc": 1.0,
+      "val_loss_min": 0.016465043649077415,
+      "val_loss_last": 0.016465043649077415,
+      "confusion": [
+        [
+          18,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          10,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          14,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          14,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          14
+        ]
+      ]
+    },
+    {
+      "val_groups": [
+        7,
+        8
+      ],
+      "val_clip_acc": 1.0,
+      "val_window_acc": 1.0,
+      "train_acc": 0.975,
+      "best_epoch": 7,
+      "final_train_acc": 1.0,
+      "val_last_clip_acc": 0.9714285714285714,
+      "val_loss_min": 0.007600240875035524,
+      "val_loss_last": 0.2040272355079651,
+      "confusion": [
+        [
+          24,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          4,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          14,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          14,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          14
+        ]
+      ]
+    },
+    {
+      "val_groups": [
+        9,
+        10
+      ],
+      "val_clip_acc": 0.9428571428571428,
+      "val_window_acc": 0.9428571462631226,
+      "train_acc": 0.9642857142857143,
+      "best_epoch": 5,
+      "final_train_acc": 1.0,
+      "val_last_clip_acc": 0.8857142857142857,
+      "val_loss_min": 0.29277026653289795,
+      "val_loss_last": 0.30015552043914795,
+      "confusion": [
+        [
+          22,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          3,
+          3,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          14,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          14,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          0,
+          13
+        ]
+      ]
+    },
+    {
+      "val_groups": [
+        11,
+        12
+      ],
+      "val_clip_acc": 0.9857142857142858,
+      "val_window_acc": 0.9857142567634583,
+      "train_acc": 0.9964285714285714,
+      "best_epoch": 12,
+      "final_train_acc": 1.0,
+      "val_last_clip_acc": 0.9714285714285714,
+      "val_loss_min": 0.09169009327888489,
+      "val_loss_last": 0.20577457547187805,
+      "confusion": [
+        [
+          27,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          14,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          14,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          14
+        ]
+      ]
+    },
+    {
+      "val_groups": [
+        13,
+        14
+      ],
+      "val_clip_acc": 0.9428571428571428,
+      "val_window_acc": 0.9428571462631226,
+      "train_acc": 0.9428571428571428,
+      "best_epoch": 5,
+      "final_train_acc": 1.0,
+      "val_last_clip_acc": 0.9,
+      "val_loss_min": 0.290739506483078,
+      "val_loss_last": 0.45786869525909424,
+      "confusion": [
+        [
+          23,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          4,
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          13,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          1,
+          13,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          1,
+          13
+        ]
+      ]
+    }
+  ]
+}

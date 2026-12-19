@@ -1,0 +1,17 @@
+clip,true,pred,confidence,correct
+WalkingWithDrill_g01_c01,WalkingWithDrill,MoveForwardWhileDrilling,0.492,False
+WalkingWithDrill_g01_c02,WalkingWithDrill,MoveForwardWhileDrilling,0.635,False
+WalkingWithDrill_g01_c03,WalkingWithDrill,MoveForwardWhileDrilling,0.411,False
+WalkingWithDrill_g01_c04,WalkingWithDrill,MoveForwardWhileDrilling,0.579,False
+WalkingWithDrill_g01_c05,WalkingWithDrill,MoveForwardWhileDrilling,0.419,False
+WalkingWithDrill_g01_c06,WalkingWithDrill,MoveForwardWhileDrilling,0.599,False
+WalkingWithDrill_g02_c01,WalkingWithDrill,MoveForwardWhileDrilling,0.39,False
+WalkingWithDrill_g02_c02,WalkingWithDrill,Walking,0.607,False
+WalkingWithDrill_g02_c03,WalkingWithDrill,Walking,0.591,False
+WalkingWithDrill_g02_c04,WalkingWithDrill,Walking,0.597,False
+WalkingWithDrill_g02_c05,WalkingWithDrill,Walking,0.571,False
+WalkingWithDrill_g02_c06,WalkingWithDrill,Walking,0.573,False
+WalkingWithDrill_g02_c07,WalkingWithDrill,Walking,0.576,False
+WalkingWithDrill_g04_c02,WalkingWithDrill,Walking,0.564,False
+WalkingWithDrill_g04_c04,WalkingWithDrill,Walking,0.575,False
+WalkingWithDrill_g04_c06,WalkingWithDrill,Walking,0.504,False

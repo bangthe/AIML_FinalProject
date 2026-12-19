@@ -1,0 +1,11 @@
+# Python 3.10
+# Install: pip install -r requirements.txt
+# torch: tested with the CPU build -> pip install torch==2.14.1 --index-url https://download.pytorch.org/whl/cpu
+torch==2.14.1
+mediapipe==0.10.21
+opencv-contrib-python==4.11.0.86
+numpy==1.26.4
+pandas==2.3.3
+scikit-learn==1.7.2
+matplotlib==3.10.9
+viser==1.1.1
