@@ -18,7 +18,7 @@ u8_make_demo.py  -  데모 영상 만들기 (원본 영상 위에 뼈대와 예�
   python scripts/u8_make_demo.py --per_group 1          # 더 짧게
   python scripts/u8_make_demo.py --video my.mp4 --label UsingTheDrill   # 직접 찍은 영상 하나
   python scripts/u8_make_demo.py --my --per_group 1 --out demo_final.mp4   # 직접 찍은 영상 + test 영상
-  python scripts/u8_make_demo.py --my --per_group 1 --unity_frames data/output/unity_frames --out demo_final.mp4   # + Unity 시각화 (제출용)
+  python scripts/u8_make_demo.py --my --per_group 1 --unity_frames data/output/unity_frames --out demo_final.mp4   # 제출용: 직접 찍은 영상 1 -> Unity 1 -> 영상 2 -> Unity 2 ... -> test 영상
 """
 import argparse
 import sys
@@ -60,6 +60,20 @@ def text_card(size, lines, seconds, fps):
         put(frame, text, ((w - tw) // 2, y), scale, color)
         y += int(55 * scale) + 14
     return [frame] * int(seconds * fps)
+
+
+def unity_clip(shots, size):
+    """Unity 재생 화면(저장된 그림 목록) -> 데모 크기에 맞춘 프레임 목록. 화면 비율은 유지한다."""
+    frames = []
+    for shot in shots:
+        img = cv2.imdecode(np.fromfile(str(shot), np.uint8), cv2.IMREAD_COLOR)
+        k = min(size[0] / img.shape[1], size[1] / img.shape[0])
+        nw, nh = int(round(img.shape[1] * k)), int(round(img.shape[0] * k))
+        canvas = np.zeros((size[1], size[0], 3), np.uint8)
+        ox, oy = (size[0] - nw) // 2, (size[1] - nh) // 2
+        canvas[oy:oy + nh, ox:ox + nw] = cv2.resize(img, (nw, nh), interpolation=cv2.INTER_AREA)
+        frames.append(canvas)
+    return frames
 
 
 def draw_clip(video_path, kp_path, pred, conf, true, tally, size):
@@ -115,7 +129,8 @@ def main():
                     help="직접 찍은 영상(data/my_videos/<클래스>_<이름>.mp4)을 먼저 넣고 이어서 test 영상을 넣는다")
     ap.add_argument("--out", default="demo.mp4")
     ap.add_argument("--unity_frames", default="",
-                    help="Unity 재생 화면을 저장한 폴더 (Tools > Action Demo > Record Demo Frames 가 만든다). 주면 test 영상 뒤에 붙인다")
+                    help="Unity 재생 화면을 저장한 폴더 (Tools > Action Demo > Record Demo Frames 가 만든다). "
+                         "--my 와 함께 주면 직접 찍은 영상마다 바로 뒤에 그 영상의 Unity 장면을 붙인다")
     args = ap.parse_args()
 
     model = load_model(args.run, args.seed)
@@ -140,6 +155,21 @@ def main():
                 for _, r in g.sort_values("clip_no").head(args.per_group).iterrows():
                     items.append((ROOT / r["video_path"], keypoint_path(r), r["class"]))
 
+    # Unity 장면: 파일 이름 c<번호>_f<프레임>.jpg 의 번호는 Unity 가 CSV 를 이름순으로 읽은 순서다.
+    # 직접 찍은 영상도 이름순으로 세우면 같은 번호가 되므로 영상 이름 -> 그 영상의 Unity 그림 목록으로 묶는다.
+    unity = {}
+    if args.unity_frames:
+        shots = sorted(Path(args.unity_frames).glob("c*_f*.jpg"))
+        if not shots:
+            sys.exit(f"Unity 프레임이 없습니다: {args.unity_frames}")
+        stems = sorted(Path(v).stem for v, _, _ in items[:n_my])
+        for s in shots:
+            k = int(s.name[1:3])
+            if k < len(stems):
+                unity.setdefault(stems[k], []).append(s)
+        if n_my and set(unity) != set(stems):
+            sys.exit(f"Unity 장면 수와 직접 찍은 영상 수가 다릅니다: {sorted(unity)} / {stems}")
+
     missing = [str(v) for v, _, _ in items if not Path(v).exists()]
     if missing:
         sys.exit("원본 영상이 없습니다 (u0_prepare_hri30.py 로 먼저 꺼내세요):\n  " + "\n  ".join(missing[:5]))
@@ -157,13 +187,17 @@ def main():
     for f in text_card(size, intro, 3.0, fps):
         writer.write(f); n_frames += 1
 
-    rows, shown_ok = [], set()
+    rows, shown_ok, n_unity = [], set(), 0
     for i, (video, kp, true) in enumerate(items):
         if n_my and i in (0, n_my):              # 직접 찍은 영상과 HRI30 영상 사이에 구분 장면
-            card = [("Part 1.  My own recordings", 0.8, YELLOW),
-                    ("different person, room, camera and hand-held object", 0.6, WHITE)] if i == 0 else \
-                   [("Part 2.  HRI30 test videos", 0.8, YELLOW),
-                    ("groups g01-g04, not used in training", 0.6, WHITE)]
+            if i == 0:
+                card = [("Part 1.  My own recordings", 0.8, YELLOW),
+                        ("different person, room, camera and hand-held object", 0.6, WHITE)]
+                if unity:
+                    card.append(("each video is followed by its Unity visualization", 0.6, WHITE))
+            else:
+                card = [("Part 2.  HRI30 test videos", 0.8, YELLOW),
+                        ("groups g01-g04, not used in training", 0.6, WHITE)]
             for f in text_card(size, card, 2.0, fps):
                 writer.write(f); n_frames += 1
         prob, why = predict(model, kp)
@@ -179,6 +213,8 @@ def main():
         frames = draw_clip(video, kp, pred, conf, true, tally, size)
         for f in frames + [frames[-1]] * int(args.hold * fps):
             writer.write(f); n_frames += 1
+        for f in unity_clip(unity.get(Path(video).stem, []), size) if i < n_my else []:   # 이 영상의 Unity 장면
+            writer.write(f); n_frames += 1; n_unity += 1
         # 보고서용 캡처: 틀린 영상은 전부, 맞힌 영상은 클래스마다 처음 하나
         wrong = bool(true) and pred != true
         if wrong or (true, i < n_my) not in shown_ok:
@@ -196,23 +232,6 @@ def main():
                           GREEN if part["correct"].all() else RED))
         for f in text_card(size, outro, 4.0, fps):
             writer.write(f); n_frames += 1
-    n_unity = 0
-    if args.unity_frames:                        # Unity 시각화: 같은 예측을 캐릭터와 입력 뼈대로 다시 보여 준다
-        shots = sorted(Path(args.unity_frames).glob("*.jpg"))
-        if not shots:
-            sys.exit(f"Unity 프레임이 없습니다: {args.unity_frames}")
-        card = [(f"Part {3 if n_my else 2}.  Unity visualization", 0.8, YELLOW),
-                ("same predictions on a 3D character (my own recordings)", 0.6, WHITE)]
-        for f in text_card(size, card, 2.0, fps):
-            writer.write(f); n_frames += 1
-        for shot in shots:
-            img = cv2.imdecode(np.fromfile(str(shot), np.uint8), cv2.IMREAD_COLOR)
-            k = min(size[0] / img.shape[1], size[1] / img.shape[0])     # 화면 비율 유지
-            nw, nh = int(round(img.shape[1] * k)), int(round(img.shape[0] * k))
-            canvas = np.zeros((size[1], size[0], 3), np.uint8)
-            ox, oy = (size[0] - nw) // 2, (size[1] - nh) // 2
-            canvas[oy:oy + nh, ox:ox + nw] = cv2.resize(img, (nw, nh), interpolation=cv2.INTER_AREA)
-            writer.write(canvas); n_frames += 1; n_unity += 1
     writer.release()
     df.to_csv(OUT_DIR / (Path(args.out).stem + "_clips.csv"), index=False)
 

@@ -28,3 +28,21 @@ data/hand_prob_all/
 
 # 직접 찍은 영상의 캡처(사람이 나온다)는 공개 저장소에 올리지 않는다. 보고서에만 넣는다
 results/report/demo_*_my1.png
+
+
+# Local Python environment
+.venv/
+
+# Raw footage and demo media
+*.[Mm][Pp]4
+*.[Aa][Vv][Ii]
+*.[Mm][Oo][Vv]
+*.[Mm][Kk][Vv]
+*.[Ww][Ee][Bb][Mm]
+*.[Mm]4[Vv]
+*.[Ww][Mm][Vv]
+*.[Mm][Pp][Ee][Gg]
+*.[Mm][Pp][Gg]
+*.[Mm][Tt][Ss]
+*.[Mm]2[Tt][Ss]
+*.zip

@@ -799,6 +799,7 @@ LSTM 의 답이 Walking / WalkingWithDrill 일 때만:  a = P(WwD) ÷ (P(W) + P(
   - 화면 비율이 다른 영상(16:9, 3:2)을 한 화면(960×540)에 비율을 유지한 채 넣는다(남는 곳은 검은 띠). 처음 화면의 모델 설명은 뺐다(가이드: 데모 영상에 모델 설명을 넣지 않는다).
   - 결과: `data/output/demo_final.mp4`, 106초, 25개 중 23개 정답. 틀린 장면 2개: `MoveForwardWhileDrilling_my1` → Walking (0.59, 파트 14), `PickUpDrill_g03_c01` → WalkingWithDrill (0.55).
 - **Unity 시각화를 데모 뒤에 붙였다.** 문제: 데모 영상에는 원본 영상 위의 뼈대만 있고, Unity 재생기는 보고서의 캡처로만 보였다. 추가: 재생 화면을 프레임마다 그림으로 저장하는 `UDemoRecorder.cs` 와 메뉴 `Tools > Action Demo > Record Demo Frames`(`UDemoRecordMenu.cs`), 그 그림을 test 영상 뒤에 붙이는 `u8_make_demo.py --unity_frames`. 저장 중에는 `Time.captureFramerate = 30` 으로 두어, 그림 저장이 느려도 재생 시간이 프레임마다 정확히 1/30초씩 흐른다. 결과: 직접 찍은 영상 5개의 Unity 재생 708프레임(24초)이 붙어 **131초**가 됐다(1 ~ 3분 조건 안). 25개 중 23개 정답은 그대로다.
+- **Unity 장면의 순서를 바꿨다.** 문제: Unity 장면이 맨 뒤에 몰려 있어, 어느 원본 영상의 재생인지 앞으로 돌아가 봐야 했다. 조정: `--my` 와 `--unity_frames` 를 함께 주면 직접 찍은 영상 1 → 그 영상의 Unity 장면 → 영상 2 → Unity 장면 … 순서로 붙인다. Unity 그림 이름의 번호(CSV 이름순)와 영상 이름을 맞춰 짝을 짓고, 개수가 다르면 멈춘다. 결과: 끝의 구분 장면 하나가 빠져 **129초**. 정답 수와 틀린 장면은 그대로다. 프레임을 2.5초 간격으로 뽑아 다섯 쌍이 모두 같은 영상끼리 붙었는지 확인했다.
 
 ### 12.3 Unity 시각화 (`UnityProject/Assets/Upgrade/`)
 
